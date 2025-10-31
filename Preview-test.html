@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burp Suite Beginner Preview</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f1419;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 20px;
+    }
+    h1, h2 {
+      color: #ffcc00;
+    }
+    details {
+      background: #1a1f24;
+      margin: 10px 0;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: #00bfff;
+    }
+    pre {
+      background: #101418;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+      color: #8cff8c;
+    }
+    .note {
+      color: #ff9999;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <h1>Burp Suite Beginner Practice</h1>
+  <p>Follow these steps to explore how Burp Suite captures, manipulates, and analyzes HTTP requests.</p>
+
+  <h2>1️⃣ Setup Proxy</h2>
+  <details>
+    <summary>Show Instructions</summary>
+    <p>Configure your browser to use Burp Suite as a proxy at <code>127.0.0.1:8080</code>.</p>
+    <p>Install Burp’s CA certificate to avoid SSL warnings.</p>
+  </details>
+
+  <h2>2️⃣ Intercept a Request</h2>
+  <details>
+    <summary>Example: Capturing Login Request</summary>
+    <pre>POST /login HTTP/1.1
+Host: testsite.local
+Content-Type: application/x-www-form-urlencoded
+
+username=admin&password=admin123
+</pre>
+    <p>Modify the username or password and click <b>Forward</b> to observe the response.</p>
+  </details>
+
+  <h2>3️⃣ Test for SQL Injection</h2>
+  <details>
+    <summary>Manual SQLi Test</summary>
+    <pre>username=admin' OR '1'='1
+password=test</pre>
+    <p>Send the request in <b>Repeater</b> and analyze the response body differences.</p>
+  </details>
+
+  <h2>4️⃣ Decode Data</h2>
+  <details>
+    <summary>Decode Example (Base64)</summary>
+    <pre>dXNlcm5hbWU9YWRtaW4mcGFzc3dvcmQ9MTIzNDU2</pre>
+    <p>Go to <b>Decoder</b> tab → select <b>Decode as Base64</b>.</p>
+  </details>
+
+  <h2>5️⃣ Brute Force (Intruder)</h2>
+  <details>
+    <summary>Sample Wordlist (basic.txt)</summary>
+    <pre>admin
+password
+123456
+guest</pre>
+    <p>Send your request to <b>Intruder</b>, mark password as the payload position, and load this list.</p>
+  </details>
+
+  <h2>6️⃣ Compare Responses</h2>
+  <details>
+    <summary>Comparer Example</summary>
+    <p>Compare a failed login with a successful one — differences in content length or body reveal valid credentials.</p>
+  </details>
+
+  <p class="note">
+    ⚠️ Use only legal and authorized practice sites such as <b>PortSwigger Labs</b> or <b>DVWA</b>.
+  </p>
+</body>
+</html>
